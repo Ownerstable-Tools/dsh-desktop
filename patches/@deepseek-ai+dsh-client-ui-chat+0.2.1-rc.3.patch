@@ -81,19 +81,6 @@ index 9700d0366c..36032a91e0 100644
  			"fileContent": "Sixlwa_fileContent",
  			"fileIcon": "Sixlwa_fileIcon",
  			"fileMeta": "Sixlwa_fileMeta",
-@@ -4367,9 +4393,9 @@ window.__ModuleLoader__.load({
- 					]
- 				}), open && node.summary !== null && (0, react_jsx_runtime.jsx)("div", {
- 					className: MessageItem_module_css_default.compactionBody,
--					children: (0, react_jsx_runtime.jsx)(_deepseek_ai_dsh_client_ui_primitives.MarkdownText, {
--						text: node.summary,
--						labels
-+					children: (0, react_jsx_runtime.jsx)("pre", {
-+						style: { whiteSpace: "pre-wrap", overflowWrap: "anywhere", margin: 0, font: "inherit", color: "var(--dsw-alias-label-secondary)" },
-+						children: node.summary
- 					})
- 				})]
- 			});
 @@ -5280,6 +5306,7 @@ window.__ModuleLoader__.load({
  			if (code === "INTERRUPTED") return t("message.failure.interrupted");
  			if (code === "ACCOUNT_SIGN_IN_REQUIRED") return t("message.failure.accountSignInRequired");

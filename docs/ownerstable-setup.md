@@ -1,20 +1,9 @@
-# OwnersTable DSH Desktop with Fast Jev
+# OwnersTable DSH Desktop
 
-This fork includes `packages/dsh-desktop-compaction-fast-jev` and the desktop
-wiring that activates its preset overrides. No separate Harness checkout,
-private toolbox patch, or standalone Jev plugin installation is required.
-The desktop still uses Harness packages installed by npm.
-
-## Versions shipped together
-
-- Harness packages: `0.2.1-rc.3`, pinned in `package-lock.json`.
-- Desktop adapter: `dsh-desktop-compaction-fast-jev` `0.1.0`.
-- Vendored Fast Jev library: `0.2.0`, upstream commit `e3f262a` (MIT license
-  retained under the adapter's `vendor/fast-jev/`).
-- Standard, Cordis and PTC preset overrides match this Harness version.
-
-Do not install the standalone DSH adapter alongside this bundled adapter:
-both would override the same presets.
+This fork builds the upstream DSH Desktop app. It adds this guide and a few
+test fixes, and no feature of its own: long chats are compacted by the
+Harness's own summarizer. The Harness packages are installed by npm and pinned
+in `package-lock.json`, currently `0.2.1-rc.3`.
 
 ## Build on your machine
 
@@ -36,49 +25,21 @@ These development packages are named **DSH Desktop Dev**, use a separate
 profile, and write artifacts to `dist-dev/`. They do not migrate the existing
 DSH Desktop profile. Local builds are not official signed/notarized releases;
 signing depends on your build credentials. Follow the repository's release
-runbook for a distributable release. Do not install an upstream download and
-expect it to contain the OwnersTable plugin.
-
-## Configure Jev
-
-Supply a TypeSafe API key through `TYPESAFE_API_KEY` in the Harness process
-environment or through the adapter's `jev.apiKey` configuration. For a GUI
-launch, the adapter also reads `~/.typesafe_key`; put only the key in this
-machine-local file and restrict its permissions with `chmod 600 ~/.typesafe_key`.
-Never commit credentials.
-
-In **Settings → Built-in plugins → Desktop plugins**, enable **Fast Jev
-compaction** and restart Harness if prompted. (The sidebar **Plugins** page is
-upstream's separate plugin manager.) Use a Standard, Cordis or PTC agent; the
-Minimal preset keeps the stock `compaction-basic` backend, which Fast Jev does
-not override. Safe Mode keeps the stock backend.
-
-On a sufficiently long session, run `/compact`. A log entry
-`fast-jev-compaction: scoring` followed by `kept N/M messages, no summary`
-indicates the Jev path ran. A `fallback to built-in summary` entry means stock
-compaction was used, for example because the key was missing, Jev failed, or
-the reduction was too small. Merely seeing the plugin listed does not prove
-an API call succeeded. Jev sends conversation-derived state and tool metadata
-to TypeSafe; usage is billed separately by TypeSafe.
-
-The adapter retains selected text verbatim but can drop or truncate tool
-content. Oversized checkpoints fall back to the stock summary. It is not lossless retention of history.
+runbook for a distributable release.
 
 ## Maintain and verify
 
 ```sh
-python3 packages/dsh-desktop-compaction-fast-jev/scripts/check-drift.py
 npm test
 npm run typecheck
 npm run build
 ```
 
-After changing Harness versions, regenerate the preset overrides with
-`python3 packages/dsh-desktop-compaction-fast-jev/scripts/regenerate-presets.py`
-and repeat the drift check. Test loading, compaction and the plugin's off
-switch in a disposable profile before publishing. Keep the adapter, runtime
-pin and lockfile together. Update the toolbox's desktop pin only after the
-chosen commit is available in this fork.
+Keep the runtime pin and the lockfile together. Update the toolbox's desktop
+pin only after the chosen commit is available in this fork.
 
-See [adapter details](../packages/dsh-desktop-compaction-fast-jev/README.md)
-for fallback rules, limits and maintenance tests.
+## Upgrading from a build with Fast Jev
+
+Earlier builds of this fork bundled a Fast Jev compaction plugin. It was removed
+on 2026-12-26. Nothing needs changing: a saved on or off choice for it in
+`desktop-host-plugins.json` is ignored.

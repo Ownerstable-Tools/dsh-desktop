@@ -1,7 +1,6 @@
-> **OwnersTable-Tools fork:** Includes the bundled Fast Jev compaction plugin.
-> Start with [OwnersTable setup](docs/ownerstable-setup.md) for the matching
-> runtime, build commands, credentials, verification, and updates. Upstream
-> downloads below do not include this fork's changes.
+> **OwnersTable-Tools fork:** The app is the upstream app; this fork adds no
+> feature of its own. See [OwnersTable setup](docs/ownerstable-setup.md) for the
+> pinned runtime, build commands and updates.
 
 <h1 align="center">
   <img src="docs/images/readme-logo-black-rounded.svg" width="64" alt="DSH Desktop logo" valign="middle" />
