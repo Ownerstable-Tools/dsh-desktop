@@ -275,7 +275,6 @@
     "@deepseek-ai/dsh-workspace": "0.2.1-rc.3",
     "@deepseek-ai/schemastery": "3.18.5",
     "dsh-desktop-client-ui": "file:packages/dsh-desktop-client-ui",
-    "dsh-desktop-compaction-fast-jev": "file:packages/dsh-desktop-compaction-fast-jev",
     "dsh-desktop-hmr-fallback": "file:packages/dsh-desktop-hmr-fallback",
     "dsh-desktop-log-bridge": "file:packages/dsh-desktop-log-bridge",
     "dsh-desktop-market-installer": "file:packages/dsh-desktop-market-installer",
